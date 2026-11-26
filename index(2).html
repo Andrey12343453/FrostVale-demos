@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FrostVale — демонстрационный сайт Minecraft-сервера, созданный студией PIXORA.">
+  <meta name="theme-color" content="#0b1212">
+  <title>FrostVale — Minecraft сервер</title>
+  <style>
+    :root{--bg:#0b1212;--panel:#111d1b;--panel2:#172622;--line:#294039;--text:#f2f7f3;--muted:#a9bcb2;--mint:#8df0c0;--green:#42c98a;--gold:#e9c77b}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    .top{position:sticky;top:0;z-index:5;background:rgba(11,18,18,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(141,240,192,.12)}
+    nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:1.5px}
+    .mark{width:35px;height:35px;background:linear-gradient(135deg,#a4f5c9,#39b77c);display:grid;place-items:center;color:#0b1912;font-weight:1000;border-radius:9px;box-shadow:0 6px 24px #42c98a33}
+    .links{display:flex;gap:26px;color:var(--muted);font-size:14px}.links a:hover{color:var(--mint)}
+    .navbtn,.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:10px;padding:12px 18px;font-weight:800;font-size:14px;background:var(--green);color:#062014;border:1px solid var(--green);transition:.2s}
+    .navbtn:hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+    .hero{position:relative;overflow:hidden;padding:94px 0 80px;background:radial-gradient(ellipse at 75% 40%,#1d553d66,transparent 42%),linear-gradient(180deg,#0d1916,#0b1212)}
+    .hero:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(#8df0c0 1px,transparent 1px),linear-gradient(90deg,#8df0c0 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(90deg,transparent,black)}
+    .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:45px;align-items:center}
+    .eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid #47745d;border-radius:30px;padding:7px 12px;color:var(--mint);font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+    .dot{width:7px;height:7px;background:var(--mint);border-radius:50%;box-shadow:0 0 12px var(--mint)}
+    h1{font-size:clamp(44px,7vw,76px);line-height:.98;letter-spacing:-3px;margin:22px 0 18px;max-width:680px}
+    h1 span{color:var(--mint)}.lead{max-width:560px;color:var(--muted);font-size:17px;line-height:1.75}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn.secondary{background:transparent;color:var(--text);border-color:#456256}
+    .micro{font-size:12px;color:#82998d;margin-top:17px}
+    .visual{min-height:360px;position:relative;display:grid;place-items:center}
+    .orb{width:min(330px,75vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 28%,#d1ffe5 0 3%,#76e6a8 4% 12%,#2c9b68 34%,#164b37 62%,#0a2019 75%);box-shadow:0 0 100px #42c98a44,inset -25px -30px 50px #06120d;position:relative}
+    .orb:before{content:"";position:absolute;inset:16% 12% 52% 16%;border-radius:50%;background:#c9ffe533;filter:blur(12px);transform:rotate(-25deg)}
+    .pixel{position:absolute;width:74px;height:74px;background:#a0f1b8;border:8px solid #347e58;box-shadow:12px 12px 0 #123d2b;transform:rotate(12deg);right:5%;bottom:13%}
+    .float{position:absolute;left:2%;top:14%;padding:12px 15px;border:1px solid #47745d;background:#10221b;border-radius:12px;color:var(--mint);font-size:12px;font-weight:800;box-shadow:0 15px 40px #0005}
+    section{padding:76px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px}
+    .kicker{color:var(--mint);font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+    h2{font-size:clamp(28px,4vw,42px);letter-spacing:-1.4px;margin:8px 0 0}.sub{color:var(--muted);max-width:490px;line-height:1.65;font-size:14px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{padding:24px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,var(--panel2),var(--panel));min-height:190px}
+    .ico{width:42px;height:42px;border-radius:12px;background:#234b38;color:var(--mint);display:grid;place-items:center;font-size:21px;margin-bottom:20px}
+    .card h3{margin:0 0 9px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
+    .join{background:linear-gradient(120deg,#143c2b,#10231d);border:1px solid #37634a;border-radius:20px;padding:32px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+    .join h2{margin:0 0 8px}.join p{color:#b4c9bd;margin:0;font-size:14px}
+    .ip{display:flex;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap}.ipcode{font-family:ui-monospace,monospace;background:#091510;border:1px solid #41644e;padding:12px 15px;border-radius:9px;color:var(--mint);font-weight:800}
+    .btn.dark{background:#e8f7ed;color:#0c2417;border-color:#e8f7ed;white-space:nowrap}
+    .rules{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.rule{display:flex;gap:14px;padding:18px;border-radius:13px;background:var(--panel);border:1px solid var(--line)}.num{color:var(--mint);font-weight:900;font-size:13px}.rule strong{display:block;margin-bottom:4px}.rule span{color:var(--muted);font-size:13px;line-height:1.6}
+    .faq{max-width:800px}.faq details{border-bottom:1px solid var(--line);padding:18px 0}.faq summary{cursor:pointer;font-weight:800}.faq p{color:var(--muted);font-size:14px;line-height:1.7}
+    footer{border-top:1px solid var(--line);padding:26px 0;color:#82998d;font-size:12px}.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .demo{position:fixed;right:14px;bottom:14px;z-index:8;background:#e9c77b;color:#2a210c;border-radius:9px;padding:8px 11px;font-size:10px;font-weight:1000;letter-spacing:.7px;box-shadow:0 6px 24px #0006}
+    @media(max-width:760px){.links{display:none}.hero{padding:68px 0 55px}.hero-grid{grid-template-columns:1fr;gap:20px}.visual{min-height:260px}.orb{width:230px}.float{left:8%;top:4%}.cards{grid-template-columns:1fr}.section-head{display:block}.sub{margin-top:12px}.join{display:block}.join .btn{margin-top:20px}.rules{grid-template-columns:1fr}section{padding:58px 0}h1{letter-spacing:-2px}}
+  </style>
+</head>
+<body>
+  <div class="demo">ДЕМО-ПРОЕКТ PIXORA</div>
+  <div class="top"><div class="wrap"><nav>
+    <a class="brand" href="#"><span class="mark">F</span><span>FROST<span style="color:var(--mint)">VALE</span></span></a>
+    <div class="links"><a href="#about">О сервере</a><a href="#features">Особенности</a><a href="#rules">Правила</a><a href="#faq">FAQ</a></div>
+    <a class="navbtn" href="#join">Играть</a>
+  </nav></div></div>
+  <main>
+    <div class="hero"><div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow"><i class="dot"></i> СЕЗОН ПРИКЛЮЧЕНИЙ ОТКРЫТ</div>
+        <h1>Твой мир.<br><span>Твои правила.</span></h1>
+        <p class="lead">FrostVale — уютный Minecraft-мир для тех, кто любит исследовать, строить и играть вместе. Начни свою историю с чистого листа.</p>
+        <div class="actions"><a class="btn" href="#join">Подключиться к серверу ↗</a><a class="btn secondary" href="#about">Узнать больше</a></div>
+        <div class="micro">Java Edition · Дружелюбное сообщество · Совместные проекты</div>
+      </div>
+      <div class="visual"><div class="float">✦ ТВОЁ ПРИКЛЮЧЕНИЕ НАЧИНАЕТСЯ ЗДЕСЬ</div><div class="orb"></div><div class="pixel"></div></div>
+    </div></div>
+    <section id="about"><div class="wrap">
+      <div class="section-head"><div><div class="kicker">01 / О ПРОЕКТЕ</div><h2>Больше, чем просто выживание</h2></div><p class="sub">Место, где можно спокойно развивать свою базу, объединяться с другими игроками и создавать собственные истории.</p></div>
+      <div class="cards">
+        <article class="card"><div class="ico">🌲</div><h3>Свобода исследования</h3><p>Открывай новые биомы, находи красивые места и выбирай, каким будет твой игровой путь.</p></article>
+        <article class="card"><div class="ico">🏡</div><h3>Строй без спешки</h3><p>Создавай уютные дома, масштабные города и общие проекты вместе с другими игроками.</p></article>
+        <article class="card"><div class="ico">🤝</div><h3>Играй вместе</h3><p>Знакомься с участниками, обменивайся идеями и участвуй в жизни сообщества.</p></article>
+      </div>
+    </div></section>
+    <section id="features" style="background:#0e1715"><div class="wrap">
+      <div class="section-head"><div><div class="kicker">02 / ОСОБЕННОСТИ</div><h2>Комфортная игра каждый день</h2></div><p class="sub">Пример блока преимуществ. Перед публикацией владелец сервера должен заменить демонстрационные сведения на реальные.</p></div>
+      <div class="cards">
+        <article class="card"><div class="ico">⚙️</div><h3>Стабильная работа</h3><p>Продуманная настройка сервера и удобные игровые механики.</p></article>
+        <article class="card"><div class="ico">🧭</div><h3>Понятный старт</h3><p>Подсказки для новичков помогут освоиться и быстрее найти своё место.</p></article>
+        <article class="card"><div class="ico">🎉</div><h3>События сообщества</h3><p>Совместные активности, строительные конкурсы и тематические встречи.</p></article>
+      </div>
+    </div></section>
+    <section id="join"><div class="wrap"><div class="join">
+      <div><div class="kicker">03 / ПОДКЛЮЧЕНИЕ</div><h2>Готов начать?</h2><p>Адрес ниже — демонстрационный. Замени его на настоящий IP сервера перед публикацией.</p>
+        <div class="ip"><code class="ipcode" id="serverip">play.frostvale.example</code><button class="btn dark" onclick="copyIp()">Скопировать IP</button></div>
+      </div>
+      <a class="btn" href="#faq">Как подключиться?</a>
+    </div></div></section>
+    <section id="rules" style="background:#0e1715"><div class="wrap">
+      <div class="section-head"><div><div class="kicker">04 / ПРАВИЛА</div><h2>Уважаем друг друга</h2></div><p class="sub">Короткий пример правил. Настоящие правила проекта нужно согласовать с администрацией сервера.</p></div>
+      <div class="rules">
+        <div class="rule"><div class="num">01</div><div><strong>Будь вежлив</strong><span>Уважай игроков и администрацию. Не допускай оскорблений и травли.</span></div></div>
+        <div class="rule"><div class="num">02</div><div><strong>Играй честно</strong><span>Не используй запрещённые модификации и сторонние преимущества.</span></div></div>
+        <div class="rule"><div class="num">03</div><div><strong>Не мешай другим</strong><span>Не разрушай чужие постройки и не присваивай чужие вещи.</span></div></div>
+        <div class="rule"><div class="num">04</div><div><strong>Соблюдай решения команды</strong><span>Если возник спор, спокойно обратись к модератору.</span></div></div>
+      </div>
+    </div></section>
+    <section id="faq"><div class="wrap faq">
+      <div class="kicker">05 / FAQ</div><h2 style="margin-bottom:20px">Частые вопросы</h2>
+      <details><summary>Какая версия Minecraft нужна?</summary><p>Укажи здесь поддерживаемую версию Java Edition. Сейчас это демонстрационный текст.</p></details>
+      <details><summary>Можно ли играть с друзьями?</summary><p>Да, если это предусмотрено настройками реального сервера. Добавь здесь точные условия.</p></details>
+      <details><summary>Где получить помощь?</summary><p>Добавь ссылку на Discord или другой официальный канал поддержки проекта.</p></details>
+    </div></section>
+  </main>
+  <footer><div class="wrap foot"><span>© 2026 FROSTVALE — демонстрационный игровой проект</span><span>Сайт разработан PIXORA · Дизайн и веб-разработка</span></div></footer>
+  <script>
+    function copyIp(){const ip=document.getElementById('serverip').textContent;navigator.clipboard?.writeText(ip).then(()=>{const b=document.querySelector('.ip button');b.textContent='Скопировано!';setTimeout(()=>b.textContent='Скопировать IP',1600)}).catch(()=>alert('Адрес: '+ip))}
+  </script>
+</body>
+</html>
